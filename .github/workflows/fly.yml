@@ -12,6 +12,10 @@ on:
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/fly.yml"
+      # The real lead pipeline is its own app (fly.live.toml), deployed by hand.
+      - "!features/ad-leads-live/**"
+      - "!src/live-server.ts"
+      - "!fly.live.toml"
   workflow_dispatch:
 
 jobs:

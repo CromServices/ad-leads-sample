@@ -20,7 +20,9 @@
     "check": "tsc --noEmit",
     "test": "node --import tsx --test features/*/test/*.test.ts test/*.test.ts",
     "sample": "node --import tsx features/ad-leads/run-sample.ts",
-    "check:banned": "bash scripts/check-banned.sh"
+    "check:banned": "bash scripts/check-banned.sh",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "live": "node --import tsx src/live-server.ts"
   },
   "dependencies": {
     "express": "^5.2.1"

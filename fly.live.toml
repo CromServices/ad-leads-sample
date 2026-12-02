@@ -1,0 +1,46 @@
+# Real Facebook lead pipeline (features/ad-leads-live), separate from the
+# public sample app in fly.toml. Same Dockerfile, different start command.
+# Deployed by hand only (no workflow), after the secrets below are set:
+#   flyctl apps create crom-ad-leads-live --org personal
+#   flyctl secrets import -a crom-ad-leads-live < (env file, see features/ad-leads-live/README.md)
+#   flyctl deploy -c fly.live.toml --remote-only --ha=false
+#   flyctl scale count 1 -a crom-ad-leads-live --yes
+# One machine on purpose: the queue and dedupe state are in-process. The sheet
+# is the durable dedupe record, so no volume is needed.
+app = "crom-ad-leads-live"
+primary_region = "syd"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "3000"
+  NODE_ENV = "production"
+  LEADS_DATA_DIR = "/app/data"
+  LEADS_SHEET_TAB = "Leads"
+  META_GRAPH_VERSION = "v27.0"
+  LEADS_DEDUPE_WINDOW_HOURS = "24"
+
+[processes]
+  app = "node dist/src/live-server.js"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  # Stay up so retries and alerts in the queue are not cut off by a stop.
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+  processes = ["app"]
+
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "30s"
+    method = "GET"
+    timeout = "5s"
+    path = "/health"
+
+[[vm]]
+  memory = "256mb"
+  cpu_kind = "shared"
+  cpus = 1

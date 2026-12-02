@@ -34,6 +34,7 @@ The old way stores the lead and waits. A delayed hand copy then writes the rows 
 | `shared/landing.ts` | crom-shared v1.0.2 header and footer, pinned |
 | `features/ad-leads/` | Lead ads sample: code, tests, fixtures, README |
 | `features/order-sync/` | Shop-to-stock sample: code, tests, fixtures, README |
+| `features/ad-leads-live/` | Real Facebook lead pipeline (Graph lookup, Google Sheet row, email alert). Own entry `src/live-server.ts` and own app `fly.live.toml`; the sample above does not load it |
 | `src/compose.ts` | One server, both samples, existing routes kept |
 | `src/server.ts` | Listen entry (`PORT`, `HOST`, `WEBHOOK_SECRET`, `META_APP_SECRET`, `META_VERIFY_TOKEN`, `DATA_PATH`, `ORDER_DATA_PATH`, `DEMO_ADMIN_TOKEN`) |
 | `docs/` | Plain-language page for GitHub Pages |
