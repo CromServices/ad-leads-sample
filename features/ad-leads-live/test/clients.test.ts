@@ -47,6 +47,13 @@ describe("graph client", () => {
     assert.equal(r.calls.length, 2);
   });
 
+  it("falls back to the core fields when ad fields are not allowed", async () => {
+    const r = recorder([json(400, { error: { code: 200 } }), json(200, lead("502"))]);
+    const g = createGraphClient({ version: "v27.0", accessToken: "t", appSecret: "s", fetch: r.fn });
+    assert.equal((await g.fetchLead("502")).id, "502");
+    assert.equal(new URL(r.calls[1]!.url).searchParams.get("fields"), "field_data,created_time,ad_id,form_id");
+  });
+
   it("refuses a non-numeric id without calling Facebook", async () => {
     const r = recorder([]);
     const g = createGraphClient({ version: "v27.0", accessToken: "t", appSecret: "s", fetch: r.fn });
@@ -55,7 +62,7 @@ describe("graph client", () => {
   });
 
   it("marks 5xx as retryable and 400 as not", async () => {
-    const r = recorder([json(500, { error: { code: 2 } }), json(400, { error: { code: 100 } })]);
+    const r = recorder([json(500, { error: { code: 2 } }), json(400, { error: { code: 190 } })]);
     const g = createGraphClient({ version: "v27.0", accessToken: "t", appSecret: "s", fetch: r.fn });
     await assert.rejects(g.fetchLead("1"), (e: { retryable: boolean }) => e.retryable === true);
     await assert.rejects(g.fetchLead("2"), (e: { retryable: boolean }) => e.retryable === false);

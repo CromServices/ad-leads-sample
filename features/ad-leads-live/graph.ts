@@ -21,12 +21,15 @@ export class GraphError extends Error {
     readonly status: number | null,
     /** True when a later try may work (network, 5xx, rate limit). */
     readonly retryable: boolean,
+    readonly code: number = 0,
   ) {
     super(message);
   }
 }
 
 const LEAD_FIELDS = "field_data,created_time,ad_id,ad_name,campaign_name,form_id,is_organic,platform";
+/** The fields the job asks for. Used when the token lacks ads_management for ad names. */
+const LEAD_FIELDS_MIN = "field_data,created_time,ad_id,form_id";
 
 /** appsecret_proof: HMAC-SHA256 of the access token keyed with the app secret. */
 export function appSecretProof(appSecret: string, accessToken: string): string {
@@ -68,14 +71,24 @@ export function createGraphClient(opts: {
       const err = (body.error ?? {}) as Record<string, unknown>;
       const code = typeof err.code === "number" ? err.code : 0;
       const retryable = res.status >= 500 || res.status === 429 || [1, 2, 4, 17, 32, 613].includes(code);
-      throw new GraphError(`graph ${res.status} code ${code}`, res.status, retryable);
+      throw new GraphError(`graph ${res.status} code ${code}`, res.status, retryable, code);
     }
     return body;
   }
 
   return {
     async fetchLead(leadgenId) {
-      const body = await get(leadgenId, LEAD_FIELDS);
+      let body: Record<string, unknown>;
+      try {
+        body = await get(leadgenId, LEAD_FIELDS);
+      } catch (err) {
+        // 100 bad field / 200 or 10 permission: ask again for the core fields only.
+        if (err instanceof GraphError && [10, 100, 200].includes(err.code)) {
+          body = await get(leadgenId, LEAD_FIELDS_MIN);
+        } else {
+          throw err;
+        }
+      }
       if (typeof body.id !== "string" || !Array.isArray(body.field_data)) {
         throw new GraphError("graph lead has no field_data", 200, false);
       }
