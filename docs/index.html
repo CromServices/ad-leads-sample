@@ -1,65 +1,367 @@
 <!DOCTYPE html>
 <html lang="en-AU">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Ad leads into your sheet · Crom Services</title>
-    <meta name="description" content="A catering enquiry from Facebook lands in your sheet, and you hear about it straight away." />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/CromServices/crom-shared@v1.0.2/theme.css" />
-  </head>
-  <body>
-    <header class="crom-header">
-      <div class="crom-header__inner">
-        <a class="crom-brand" href="https://cromservices.com.au/" rel="noopener noreferrer" aria-label="Crom Services home">
-          <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/CromServices/crom-shared@v1.0.2/brand/logo/crom-logo-v26-white.png">
-            <img class="crom-logo" src="https://cdn.jsdelivr.net/gh/CromServices/crom-shared@v1.0.2/brand/logo/crom-logo-v26-ink.png" width="526" height="481" alt="Crom Services" />
-          </picture>
-        </a>
-      </div>
-    </header>
-    <main class="crom-shell">
-      <section style="padding: 56px 0 8px;">
-        <p class="crom-eyebrow">Gannet Street Kitchen · catering leads</p>
-        <h1 class="crom-h1">Catering enquiries land in your sheet</h1>
-        <p class="crom-lead">A new enquiry from Facebook is written into your sheet, and you hear about it straight away.</p>
-      </section>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Facebook ad leads: sample · Crom Services</title>
+<meta name="description" content="A new Facebook lead in your inbox in under 3 seconds. One enquiry was sent through Facebook's own form and timed at every step.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:title" content="Facebook ad leads: sample">
+<meta property="og:description" content="A new Facebook lead in your inbox in under 3 seconds.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23111111'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23237A1E'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin.woff2) format("woff2")}
+:root{--ink:#111111;--white:#FFFFFF;--mist:#F3F5F7;--muted:#5F5F6B;--line:#E2E4E9;--signal:#237A1E;--signal-tint:#E8F5E4;--stop:#BF3F12;--stop-tint:#FDECE5;--soft:#C9CBD3;--shadow:0 10px 28px rgba(17,17,17,.10)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:18px;line-height:1.5;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;z-index:50;font-weight:600}
+.skip:focus{left:12px}
+.wrap{width:min(1120px,100% - 48px);margin-inline:auto}
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:32px;height:88px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-size:18px;letter-spacing:-.02em}
+.brand img{width:52px;height:48px}
+nav{margin-left:auto}
+nav ul{display:flex;gap:32px}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:600;text-decoration:none}
+nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;font:inherit;font-size:17px;font-weight:600;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px);background:#2a2a2a}
+.btn.ghost{background:#fff;color:var(--ink)}
+.btn.ghost:hover{background:var(--mist)}
+.btn.small{min-height:44px;padding:0 22px;font-size:15px}
+.btn.onink{background:#fff;color:var(--ink);border-color:#fff}
+.btn.onink:hover{background:var(--mist)}
+.btn.outline-w{background:var(--ink);color:#fff;border-color:#fff}
+.btn.outline-w:hover{background:#2a2a2a}
+/* hero */
+.hero{padding:62px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:80px;align-items:center}
+h1{font-size:56px;line-height:1.06;font-weight:800;letter-spacing:-.045em}
+.lede{margin-top:28px;font-size:20px;line-height:1.5;color:var(--muted);max-width:30em}
+.cta{display:flex;gap:16px;flex-wrap:wrap;margin-top:40px}
+.timer{background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:34px 36px 30px}
+.label{font-size:16px;font-weight:600;color:var(--muted)}
+.big{font-size:96px;line-height:1.05;font-weight:800;letter-spacing:-.06em;color:var(--signal);margin-top:6px;font-variant-numeric:tabular-nums}
+.timer .sub{color:var(--muted);margin-top:6px}
+.track{position:relative;height:22px;border-radius:11px;background:var(--mist);margin-top:30px;overflow:hidden}
+.track i{position:absolute;top:0;bottom:0;left:0;border-radius:11px;display:block}
+.track .a{background:var(--signal);width:87.6%;z-index:1}
+.track .b{background:var(--ink);width:100%;left:0;clip-path:inset(0 0 0 86.5%);z-index:2}
+.track.run .a{width:0}.track.run .b{clip-path:inset(0 0 0 100%)}
+.steps{margin-top:18px}
+.steps li{display:flex;align-items:center;gap:12px;padding:15px 0;border-top:1px solid var(--line);font-weight:600}
+.steps li span.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.steps li b{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums}
+.d0{background:var(--soft)}.d1{background:var(--signal)}.d2{background:var(--ink)}
+.replay{margin-top:14px;display:flex;align-items:center;gap:12px}
+.replay .btn{min-height:44px;padding:0 20px;font-size:15px}
+.replay small{color:var(--muted);font-size:15px}
+/* sections */
+.band{background:var(--mist)}
+section{padding:80px 0}
+h2{font-size:40px;line-height:1.1;font-weight:800;letter-spacing:-.04em;max-width:18em}
+.intro{margin-top:14px;color:var(--muted);max-width:40em}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:48px}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px}
+.num{width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;flex:none}
+.card h3{font-size:22px;line-height:1.2;font-weight:800;letter-spacing:-.025em;margin-top:18px}
+.card p{margin-top:10px;color:var(--muted)}
+.flat .card{background:transparent;border:0;border-top:2px solid var(--ink);border-radius:0;padding:24px 0 0}
+.flat .card h3{margin-top:16px}
+.flat .guard{border-top-color:var(--signal)}.flat .guard.stop{border-top-color:var(--stop)}
+#fixed{padding-bottom:56px}#price{padding-top:48px;padding-bottom:64px}
+/* journey */
+.row{display:grid;grid-template-columns:380px 1fr;gap:60px;align-items:start;margin-top:56px}
+.row .num{width:40px;height:40px}
+.row h3{font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-.04em;margin-top:24px}
+.row p{margin-top:16px;color:var(--muted)}
+.chiprow{display:flex;align-items:center;gap:14px;margin-top:24px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:136px;height:44px;padding:0 20px;border-radius:22px;background:var(--mist);font-weight:800;color:var(--signal);font-variant-numeric:tabular-nums}
+.chip.k{color:var(--ink)}.chip.g{background:var(--signal-tint)}
+.chiprow span{font-weight:600;font-size:16px;color:var(--muted)}
+.shot{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.shot img{width:100%}
+.shot.narrow{max-width:560px}
+.guards{margin-top:72px}
+.guard .ic{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--signal-tint)}
+.guard.stop .ic{background:var(--stop-tint)}
+.guard h3{margin-top:20px}
+/* triage */
+.tri{margin-top:48px}
+.tri .card{padding:28px 28px 32px}
+.tri h3{margin-top:0}
+.tri li{position:relative;padding-left:22px;margin-top:14px}
+.tri li:first-of-type{margin-top:22px}
+.tri li:before{content:"";position:absolute;left:0;top:.62em;width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.tri .first{background:var(--signal-tint);border-color:var(--signal)}
+.tri .first h3{color:var(--signal)}
+.tri .first li:before{background:var(--signal)}
+/* price */
+.panel{background:var(--ink);color:#fff;border-radius:32px;padding:48px;display:grid;grid-template-columns:1fr 360px;gap:56px}
+.panel h2{color:#fff}
+.panel ul{margin-top:26px}
+.panel li{position:relative;padding-left:22px;margin-top:10px}
+.panel li:before{content:"";position:absolute;left:0;top:.62em;width:10px;height:10px;border-radius:50%;background:var(--signal-tint)}
+.from{font-size:20px;font-weight:600;color:var(--soft)}
+.price{font-size:88px;line-height:1.05;font-weight:800;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.days{font-size:24px;font-weight:600;margin-top:2px}
+.panel .note{color:var(--soft);margin-top:10px}
+.panel .cta{margin-top:30px}
+footer{border-top:1px solid var(--line);padding:26px 0 34px;margin-top:0}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
+footer a{font-weight:600;text-decoration:none}
+footer a:hover{text-decoration:underline}
+.sticky{display:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mob{display:none}
+@media (max-width:960px){
+ .hero .wrap{grid-template-columns:1fr;gap:36px}
+ h1{font-size:44px}
+ .row{grid-template-columns:1fr;gap:24px}
+ .cards{gap:20px}
+ .panel{grid-template-columns:1fr;padding:40px 32px}
+ nav{display:none}.top .wrap{gap:0}.top .btn{margin-left:auto}
+}
+@media (max-width:760px){
+ body{font-size:17px;padding-bottom:92px}
+ .wrap{width:calc(100% - 40px)}
+ .top .wrap{height:64px}
+ .top .btn{display:none}
+ .brand img{width:44px;height:40px}.brand{font-size:17px}
+ html{scroll-padding-top:72px}
+ .hero{padding:28px 0 36px}
+ h1{font-size:34px;letter-spacing:-.05em}
+ .lede{font-size:17px;margin-top:14px}
+ .hero .wrap{gap:24px}
+ .hero .cta{display:none}
+ .timer{padding:20px 22px 18px;border-radius:24px}
+ .big{font-size:64px;margin-top:2px}
+ .timer .sub{font-size:16px;margin-top:2px}
+ .track{height:16px;margin-top:16px}
+ .steps{margin-top:12px}
+ .steps li{padding:9px 0;font-size:16px}
+ .replay{margin-top:10px}
+ .replay small{display:none}
+ .replay .btn{width:100%}
+ section{padding:52px 0}
+ h2{font-size:30px;letter-spacing:-.045em;line-height:1.12}
+ .intro{margin-top:12px}
+ .cards{grid-template-columns:1fr;margin-top:28px}
+ .card{padding:22px;border-radius:20px}
+ .flat .card{padding:20px 0 0;border-radius:0}
+ .card h3{font-size:20px;margin-top:0}
+ .card .num{position:absolute}
+ .prob .card{position:relative}
+ .prob .card h3{margin-left:46px;margin-top:3px;margin-bottom:18px}
+ .prob .card p{margin-top:0}
+ .row{margin-top:40px;gap:16px}
+ .row h3{font-size:24px;margin-top:14px}
+ .row p{margin-top:10px}
+ .chiprow{margin-top:14px}
+ .row .head{display:flex;align-items:center;gap:14px}
+ .row .head .chip{min-width:132px;height:40px}
+ .row .head + h3{margin-top:14px}
+ .desk{display:none}.mob{display:block}
+ .guards{margin-top:32px}
+ .guard h3{margin-top:16px}
+ .panel{border-radius:28px;padding:30px 24px;gap:28px}
+ .price{font-size:64px}
+ .days{font-size:22px}
+ .panel .cta{flex-direction:column;align-items:stretch}
+ .panel .btn{width:100%}
+ .sticky{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(17,17,17,.08)}
+ .sticky .btn{width:100%}
+ footer .wrap{flex-direction:column;gap:6px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="https://cromservices.com.au/" aria-label="Crom Services home"><img src="assets/crom-logo-v26-ink.webp" width="526" height="481" alt=""><span>Crom Services</span></a>
+  <nav aria-label="Sections"><ul>
+   <li><a href="#problem">The problem</a></li>
+   <li><a href="#journey">How it went</a></li>
+   <li><a href="#fixed">What we fixed</a></li>
+   <li><a href="#price">Price</a></li>
+  </ul></nav>
+  <a class="btn small" href="https://cromservices.com.au/order?pack=facebook-ad-leads" data-cta="top">Get this set up</a>
+ </div>
+</header>
+<main id="main">
+ <div class="hero">
+  <div class="wrap">
+   <div>
+    <h1>A new Facebook lead in your inbox in under&nbsp;3&nbsp;seconds.</h1>
+    <p class="lede">We ran one enquiry through Facebook and timed every step. It reached the sheet in 2.2 seconds and your inbox 0.3 seconds later.</p>
+    <div class="cta">
+     <a class="btn" href="https://cromservices.com.au/order?pack=facebook-ad-leads" data-cta="hero">Get this set up</a>
+     <a class="btn ghost" href="#journey" data-cta="see">See how it went</a>
+    </div>
+   </div>
+   <div class="timer" id="timer" aria-labelledby="timer-h">
+    <p class="label" id="timer-h">One enquiry, timed</p>
+    <p class="big" id="total" aria-label="2.5 seconds">2.5 s</p>
+    <p class="sub">from Facebook form to your inbox</p>
+    <div class="track" id="track" role="img" aria-label="Timeline: 2.2 seconds to your sheet, then 0.3 seconds to your inbox"><i class="a"></i><i class="b"></i></div>
+    <ul class="steps">
+     <li><span class="dot d0"></span>Enquiry sent from Facebook<b>0 s</b></li>
+     <li><span class="dot d1"></span>New enquiry in your sheet<b id="t1">2.2 s</b></li>
+     <li><span class="dot d2"></span>Emailed you<b id="t2">+0.3 s</b></li>
+    </ul>
+    <div class="replay">
+     <button type="button" class="btn ghost" id="replay">Replay at real speed</button>
+     <small>2.5 seconds, start to finish</small>
+    </div>
+    <p class="vh" role="status" id="replay-status"></p>
+   </div>
+  </div>
+ </div>
 
-      <section class="crom-card" style="margin-top: 32px;">
-        <h2 class="crom-h3">What you get</h2>
-        <ul>
-          <li>A new catering enquiry shows up as a row, with the date, the person, the phone, the email, what they want, and where it came from.</li>
-          <li>The same enquiry sent twice becomes one row. You are told when it arrives.</li>
-          <li>Anything that did not come from Facebook is turned away, and nothing is written.</li>
-        </ul>
-      </section>
+ <section class="band prob" id="problem">
+  <div class="wrap">
+   <h2>Leads that wait in Facebook don't win jobs.</h2>
+   <div class="cards flat">
+    <div class="card"><span class="num">1</span><h3>Stuck in Facebook</h3><p>New enquiries sit inside Facebook until someone logs in to look.</p></div>
+    <div class="card"><span class="num">2</span><h3>Slow to hear about</h3><p>Nobody sees a new enquiry while the person is still interested.</p></div>
+    <div class="card"><span class="num">3</span><h3>In the list twice</h3><p>The same person ends up as two rows.</p></div>
+   </div>
+  </div>
+ </section>
 
-      <footer class="crom-footer">
-        <p class="crom-footer__line">Crom Services · Australia</p>
-        <p class="crom-footer__line">Gannet Street Kitchen is a fictional business.</p>
-        <div class="crom-footer__credit">
-          <span class="crom-when-light">
-            <a href="https://cromservices.com.au" target="_blank" rel="noopener noreferrer"
-               aria-label="Built by Crom Services"
-               style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#4a5752;font-family:Inter,system-ui,sans-serif;font-size:12px;font-weight:500;line-height:1;">
-              <img src="https://cromservices.com.au/brand/credit/crom-credit-mark-ink@1x.png"
-                   srcset="https://cromservices.com.au/brand/credit/crom-credit-mark-ink@1x.png 1x, https://cromservices.com.au/brand/credit/crom-credit-mark-ink@2x.png 2x, https://cromservices.com.au/brand/credit/crom-credit-mark-ink@3x.png 3x"
-                   width="34" height="18" alt="" style="display:block;height:18px;width:auto;">
-              <span>Built by Crom Services</span>
-            </a>
-          </span>
-          <span class="crom-when-dark">
-            <a href="https://cromservices.com.au" target="_blank" rel="noopener noreferrer"
-               aria-label="Built by Crom Services"
-               style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#cdd6d1;font-family:Inter,system-ui,sans-serif;font-size:12px;font-weight:500;line-height:1;">
-              <img src="https://cromservices.com.au/brand/credit/crom-credit-mark-white@1x.png"
-                   srcset="https://cromservices.com.au/brand/credit/crom-credit-mark-white@1x.png 1x, https://cromservices.com.au/brand/credit/crom-credit-mark-white@2x.png 2x, https://cromservices.com.au/brand/credit/crom-credit-mark-white@3x.png 3x"
-                   width="34" height="18" alt="" style="display:block;height:18px;width:auto;">
-              <span>Built by Crom Services</span>
-            </a>
-          </span>
-        </div>
-      </footer>
-    </main>
-  </body>
+ <section id="journey">
+  <div class="wrap">
+   <h2>Follow one enquiry, step by step</h2>
+   <p class="intro">One enquiry sent through Facebook's own form tool, with the time of every step.</p>
+
+   <div class="row">
+    <div>
+     <div class="head"><span class="num">1</span></div>
+     <h3>Someone fills in your Facebook form</h3>
+     <p>It is sent the moment they submit.</p>
+     <div class="chiprow"><span class="chip k">0 s</span><span>Sent 9:03:18 am</span></div>
+    </div>
+    <div class="shot narrow"><picture><source media="(max-width:760px)" srcset="assets/enquiry-form-m.webp" width="560" height="206"><img src="assets/enquiry-form.webp" width="560" height="206" loading="lazy" decoding="async" alt="The Facebook form screen for the enquiry, with the status showing Success."></picture></div>
+   </div>
+
+   <div class="row">
+    <div>
+     <div class="head"><span class="num">2</span></div>
+     <h3>A new enquiry appears in your sheet</h3>
+     <p>Date, person, phone, email, what they want and where it came from, in one new row.</p>
+     <div class="chiprow"><span class="chip">2.2 s</span><span>New enquiry</span></div>
+    </div>
+    <div class="shot"><picture><source media="(max-width:760px)" srcset="assets/new-row-m.webp" width="431" height="147"><img src="assets/new-row.webp" width="1006" height="147" loading="lazy" decoding="async" alt="Your sheet with one new row: the date, the person, their contact details and the source, which is the Facebook lead form."></picture></div>
+   </div>
+
+   <div class="row">
+    <div>
+     <div class="head"><span class="num">3</span></div>
+     <h3>You get an email</h3>
+     <p>The same details land in your inbox, so you can follow up straight away.</p>
+     <div class="chiprow"><span class="chip">+0.3 s</span><span>Emailed you</span></div>
+    </div>
+    <div class="shot"><picture><source media="(max-width:760px)" srcset="assets/alert-email-m.webp" width="570" height="408"><img src="assets/alert-email.webp" width="720" height="408" loading="lazy" decoding="async" alt="The email you receive: New Facebook lead, with when it came in, who it is, what they want and the source."></picture></div>
+   </div>
+
+   <div class="row">
+    <div>
+     <div class="head"><span class="num">4</span></div>
+     <h3>A repeat is blocked</h3>
+     <p>The same enquiry sent again was stopped: no second row, no second email.</p>
+     <div class="chiprow"><span class="chip g">Still 1 row</span><span>Already in your list</span></div>
+    </div>
+    <div class="shot"><picture><source media="(max-width:760px)" srcset="assets/new-row-m.webp" width="431" height="147"><img src="assets/new-row.webp" width="1006" height="147" loading="lazy" decoding="async" alt="Your sheet after the repeat was sent: still one row."></picture></div>
+   </div>
+
+   <div class="cards guards flat">
+    <div class="card guard"><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#237A1E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Already in your list</h3><p>The same enquiry sent again was stopped. Still one row, still one email.</p></div>
+    <div class="card guard"><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="#237A1E" stroke-width="2.4"/><path d="M12 7.5V12l3 2" stroke="#237A1E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Same person, caught in 0.6&nbsp;s</h3><p>They filled in the form again. It was recognised as a repeat and nothing was added.</p></div>
+    <div class="card guard stop"><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="#BF3F12" stroke-width="2.6" stroke-linecap="round"/></svg></span><h3>Turned away</h3><p>Posts that were not signed by Facebook, and ones that did not check out, were refused. Nothing was written.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="band" id="fixed">
+  <div class="wrap">
+   <h2>What we found, what we fixed first, what is next</h2>
+   <div class="cards tri">
+    <div class="card"><h3>What we found</h3><ul><li>Leads stuck in Facebook</li><li>Slow follow-up</li><li>Duplicates in the list</li></ul></div>
+    <div class="card first"><h3>What we fixed first</h3><ul><li>An instant sheet row plus an email alert.</li><li>Why: speed to contact wins the job.</li></ul></div>
+    <div class="card"><h3>Flagged for later</h3><ul><li>CRM sync</li><li>An SMS alert</li></ul></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="price">
+  <div class="wrap">
+   <div class="panel">
+    <div>
+     <h2>Facebook ad leads into your sheet</h2>
+     <ul>
+      <li>One Facebook lead form connected to one sheet you already use</li>
+      <li>Each lead arrives once: a lead sent twice is stopped</li>
+      <li>An email alert for every new lead</li>
+      <li>Anything not from Facebook is turned away, and nothing is written</li>
+     </ul>
+    </div>
+    <div>
+     <p class="from">From</p>
+     <p class="price">US$199</p>
+     <p class="days">3 days</p>
+     <p class="note">CRM connection quoted separately</p>
+     <div class="cta">
+      <a class="btn onink" href="https://cromservices.com.au/order?pack=facebook-ad-leads" data-cta="price">Get this set up</a>
+      <a class="btn outline-w" href="https://cromservices.com.au/#services" data-cta="packs">See all packs</a>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+</main>
+<footer>
+ <div class="wrap">
+  <p>Crom Services · Australia</p>
+  <a href="https://cromservices.com.au/" target="_blank" rel="noopener noreferrer">Built by Crom Services</a>
+ </div>
+</footer>
+<div class="sticky"><a class="btn" href="https://cromservices.com.au/order?pack=facebook-ad-leads" data-cta="sticky">Get this set up</a></div>
+<script>
+(function(){
+ var track=document.getElementById('track'),t1=document.getElementById('t1'),t2=document.getElementById('t2'),total=document.getElementById('total'),btn=document.getElementById('replay'),st=document.getElementById('replay-status');
+ var A=2214,B=314,busy=false;
+ function fmt(ms){return (ms/1000).toFixed(1)}
+ function final(){track.classList.remove('run');track.style.removeProperty('--x');t1.textContent='2.2 s';t2.textContent='+0.3 s';total.textContent='2.5 s';reset()}
+ function reset(){track.querySelector('.a').style.width='';track.querySelector('.b').style.clipPath='';busy=false;btn.disabled=false}
+ btn.addEventListener('click',function(){
+  if(busy)return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){st.textContent='Replay finished: 2.5 seconds.';final();return}
+  busy=true;btn.disabled=true;st.textContent='';
+  var a=track.querySelector('.a'),b=track.querySelector('.b'),W=track.clientWidth;
+  a.style.width='0';b.style.clipPath='inset(0 0 0 100%)';t1.textContent='0 s';t2.textContent='0 s';total.textContent='0.0 s';
+  var s=performance.now(),pA=0.876*W;
+  (function f(now){
+   var e=now-s;
+   if(e<A){a.style.width=(e/A*87.6)+'%';t1.textContent=fmt(e)+' s';total.textContent=fmt(e)+' s'}
+   else if(e<A+B){a.style.width='87.6%';t1.textContent='2.2 s';var p=(e-A)/B;b.style.clipPath='inset(0 0 0 '+(86.5+13.5*(1-p))+'%)';t2.textContent='+'+fmt(e-A)+' s';total.textContent=fmt(e)+' s'}
+   else{final();st.textContent='Replay finished: 2.5 seconds.';return}
+   requestAnimationFrame(f);
+  })(s);
+ });
+})();
+</script>
+</body>
 </html>
